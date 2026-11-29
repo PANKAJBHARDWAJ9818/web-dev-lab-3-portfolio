@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pankaj Bhardwaj | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-page: #ffffff;
+      --bg-header: #1e3a8a;
+      --bg-footer: #172554;
+
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-inverse: #f8fafc;
+
+      --accent: #1d4ed8;
+      --accent-hover: #1e40af;
+      --accent-light: #93c5fd;
+      --border: #cbd5e1;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 100%;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", sans-serif;
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--text-primary);
+      background-color: var(--bg-page);
+    }
+
+    h1,
+    h2,
+    h3,
+    .brand-logo {
+      font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+      line-height: 1.25;
+    }
+
+    svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 92%;
+      max-width: 72rem;
+      margin-inline: auto;
+    }
+
+    .section {
+      padding-block: clamp(2.5rem, 6vh, 4.5rem);
+    }
+
+    .section-title {
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 0.125rem solid var(--border);
+    }
+
+    /* Header (Flexbox) */
+    .site-header {
+      background-color: var(--bg-header);
+      color: var(--text-inverse);
+      padding-block: 1rem;
+    }
+
+    .header-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-logo {
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+
+    .brand-logo:hover {
+      color: var(--accent-light);
+    }
+
+    .nav-list {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.25rem;
+    }
+
+    .nav-list a {
+      font-size: 0.95rem;
+      color: #dbeafe;
+    }
+
+    .nav-list a:hover {
+      color: #ffffff;
+    }
+
+    /* Hero (Flexbox) */
+    .hero {
+      min-height: 68vh;
+      display: flex;
+      align-items: center;
+      padding-block: clamp(2.5rem, 7vh, 4.5rem);
+      border-bottom: 0.0625rem solid var(--border);
+    }
+
+    .hero-inner {
+      display: flex;
+      flex-direction: column-reverse;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      text-align: center;
+    }
+
+    .hero-text {
+      max-width: 40rem;
+    }
+
+    .hero-tag {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 0.6rem;
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero-role {
+      color: var(--accent);
+    }
+
+    .hero-desc {
+      font-size: clamp(1rem, 1.8vw, 1.125rem);
+      color: var(--text-secondary);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.85rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 1.35rem;
+      border-radius: 0.45rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border: 0.0625rem solid transparent;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background-color: #ffffff;
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .btn-secondary:hover {
+      color: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .hero-image {
+      width: clamp(10rem, 32vw, 16rem);
+      aspect-ratio: 1 / 1;
+      flex-shrink: 0;
+    }
+
+    .hero-image svg {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 0.125rem solid var(--accent);
+      padding: 0.35rem;
+    }
+
+    /* About */
+    .about-text p + p {
+      margin-top: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    /* Skills (CSS Grid) */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.15rem;
+    }
+
+    .skill-card {
+      border: 0.0625rem solid var(--border);
+      border-radius: 0.5rem;
+      padding: 1.25rem;
+    }
+
+    .skill-card:hover {
+      border-color: var(--accent);
+    }
+
+    .skill-card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 0.3rem;
+    }
+
+    .skill-level {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 0.6rem;
+    }
+
+    .skill-card p {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    /* Projects (CSS Grid) */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.35rem;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 0.0625rem solid var(--border);
+      border-radius: 0.5rem;
+      padding: 1.4rem;
+    }
+
+    .project-card:hover {
+      border-color: var(--accent);
+    }
+
+    .project-card h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 0.45rem;
+    }
+
+    .project-card p {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+    }
+
+    .project-link {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .project-link:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+    }
+
+    /* Contact */
+    .contact-form {
+      max-width: 36rem;
+    }
+
+    .form-field {
+      margin-bottom: 1rem;
+    }
+
+    .form-field label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+
+    .form-field input,
+    .form-field textarea {
+      width: 100%;
+      padding: 0.7rem 0.85rem;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      background-color: #ffffff;
+      border: 0.0625rem solid var(--border);
+      border-radius: 0.4rem;
+    }
+
+    .form-field input:focus,
+    .form-field textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    /* Footer */
+    .site-footer {
+      background-color: var(--bg-footer);
+      color: #dbeafe;
+      padding-block: 1.5rem;
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 0.85rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.1rem;
+    }
+
+    .footer-links a {
+      color: #bfdbfe;
+    }
+
+    .footer-links a:hover {
+      color: #ffffff;
+    }
+
+    /* Tablet & Desktop Media Queries */
+    @media (min-width: 48rem) {
+      .header-inner {
+        flex-direction: row;
+        justify-content: space-between;
+      }
+
+      .skills-grid,
+      .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-inner {
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: left;
+      }
+    }
+
+    @media (min-width: 64rem) {
+      .hero-inner {
+        flex-direction: row;
+        text-align: left;
+        gap: 3rem;
+      }
+
+      .hero-buttons {
+        justify-content: flex-start;
+      }
+
+      .skills-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+  </style>
+</head>
+<body id="top">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-logo">Pankaj Bhardwaj</a>
+      <nav aria-label="Main Navigation">
+        <ul class="nav-list">
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <p class="hero-tag">B.Tech CSE (AI &amp; ML) &bull; K.R. Mangalam University</p>
+          <h1 class="hero-title">
+            Hi, I am <span class="hero-role">Pankaj Bhardwaj</span>
+          </h1>
+          <p class="hero-desc">
+            First-year B.Tech CSE (AI &amp; ML) student (Roll No. 2601730087, Section D, P2) building responsive web pages, Python utilities, and practical student projects.
+          </p>
+          <div class="hero-buttons">
+            <a href="#projects" class="btn btn-primary">My Projects</a>
+            <a href="#contact" class="btn btn-secondary">Contact Me</a>
+          </div>
+        </div>
+
+        <div class="hero-image">
+          <svg viewBox="0 0 240 240" role="img" aria-label="Profile illustration">
+            <circle cx="120" cy="120" r="112" fill="#eff6ff" />
+            <circle cx="120" cy="92" r="42" fill="#1d4ed8" />
+            <path
+              d="M46 202c12-38 42-58 74-58s62 20 74 58a112 112 0 0 1-148 0z"
+              fill="#1e3a8a"
+            />
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="container">
+        <h2 class="section-title">About Me</h2>
+        <div class="about-text">
+          <p>
+            Hello! I am Pankaj Bhardwaj, a first-year B.Tech Computer Science and Engineering (Artificial Intelligence &amp; Machine Learning) student at K.R. Mangalam University. I completed Class 10th at Hansraj Model School and Classes 11th and 12th at Rajkiya Sarvodaya Baal Vidhyalaya.
+          </p>
+          <p>
+            I build responsive websites, data dashboards, and small software tools while continuing to practice core programming and layout fundamentals.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="section">
+      <div class="container">
+        <h2 class="section-title">Skills</h2>
+        <div class="skills-grid">
+          <article class="skill-card">
+            <h3>Python</h3>
+            <span class="skill-level">Experience &amp; Learning</span>
+            <p>Scripting, problem solving, NumPy basics, and structured code.</p>
+          </article>
+
+          <article class="skill-card">
+            <h3>HTML</h3>
+            <span class="skill-level">Experience &amp; Learning</span>
+            <p>Page structure, semantic elements, and HTML forms.</p>
+          </article>
+
+          <article class="skill-card">
+            <h3>CSS</h3>
+            <span class="skill-level">Experience &amp; Learning</span>
+            <p>Flexbox, CSS Grid, media queries, and relative units.</p>
+          </article>
+
+          <article class="skill-card">
+            <h3>Java</h3>
+            <span class="skill-level">Experience &amp; Learning</span>
+            <p>Object-oriented basics, classes, and core programming logic.</p>
+          </article>
+
+          <article class="skill-card">
+            <h3>C</h3>
+            <span class="skill-level">Experience &amp; Learning</span>
+            <p>Core syntax, control flow, arrays, and problem solving.</p>
+          </article>
+
+          <article class="skill-card">
+            <h3>C++</h3>
+            <span class="skill-level">Experience &amp; Learning</span>
+            <p>Programming fundamentals, logic building, and structured code.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <div class="container">
+        <h2 class="section-title">Projects</h2>
+        <div class="projects-grid">
+          <article class="project-card">
+            <div>
+              <h3>Mini Chatbot</h3>
+              <p>PyTorch-based mini GPT chatbot experiment for text generation and model practice.</p>
+            </div>
+            <a
+              href="https://github.com/PANKAJBHARDWAJ9818/mini-gpt-pytorch"
+              class="project-link"
+              target="_blank"
+              rel="noopener noreferrer"
+            >View on GitHub &rarr;</a>
+          </article>
+
+          <article class="project-card">
+            <div>
+              <h3>RAG</h3>
+              <p>Retrieval-Augmented Generation workflow using PyPDF and Gemini for document querying.</p>
+            </div>
+            <a
+              href="https://github.com/PANKAJBHARDWAJ9818/pypdf-gemini-rag"
+              class="project-link"
+              target="_blank"
+              rel="noopener noreferrer"
+            >View on GitHub &rarr;</a>
+          </article>
+
+          <article class="project-card">
+            <div>
+              <h3>Scientific Calculator</h3>
+              <p>Calculator project built for mathematical operations and structured programming practice.</p>
+            </div>
+            <a
+              href="https://github.com/PANKAJBHARDWAJ9818/scientific_calculator"
+              class="project-link"
+              target="_blank"
+              rel="noopener noreferrer"
+            >View on GitHub &rarr;</a>
+          </article>
+
+          <article class="project-card">
+            <div>
+              <h3>Game Using Antigravity</h3>
+              <p>Game project built and iterated using Antigravity for interactive gameplay.</p>
+            </div>
+            <a
+              href="https://github.com/PANKAJBHARDWAJ9818/antigravitygame"
+              class="project-link"
+              target="_blank"
+              rel="noopener noreferrer"
+            >View on GitHub &rarr;</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="container">
+        <h2 class="section-title">Contact Me</h2>
+        <form class="contact-form" action="#" method="post">
+          <div class="form-field">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="Enter your name" required />
+          </div>
+
+          <div class="form-field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="Enter your email" required />
+          </div>
+
+          <div class="form-field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="4" placeholder="Write your message" required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Send Message</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 Pankaj Bhardwaj. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="https://github.com/PANKAJBHARDWAJ9818" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="#top">&uarr; Back to Top</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
